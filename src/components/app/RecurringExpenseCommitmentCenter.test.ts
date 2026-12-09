@@ -38,7 +38,7 @@ test('payment uses dedicated canonical occurrence settlement command',()=>{
 test('payment action explains full versus partial settlement before submission',()=>{
   assert.match(ui,/Informar pagamento/);
   assert.match(ui,/Quanto você pagou agora/);
-  assert.match(ui,/Pagamento parcial\\. Depois de registrar/);
+  assert.match(ui,/Pagamento parcial\. Depois de registrar/);
   assert.match(ui,/Este valor quita o saldo restante desta conta/);
   assert.match(ui,/Pagamento .* registrado/);
 });
