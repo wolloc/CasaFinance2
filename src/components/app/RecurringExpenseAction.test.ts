@@ -25,3 +25,14 @@ test('complex downstream facts are not offered as simple recurring templates', (
   assert.match(ui, /!row\.mutation_dependencies\.has_external_payment_event/);
   assert.match(ui, /!row\.mutation_dependencies\.has_recurring_occurrence/);
 });
+
+test('standalone recurring expense uses the defined duration choices', () => {
+  assert.match(ui, /Por quanto tempo quer repetir\\?/);
+  assert.match(ui, /3 meses/);
+  assert.match(ui, /6 meses/);
+  assert.match(ui, /12 meses/);
+  assert.match(ui, /Até parar/);
+  assert.match(ui, /recurringExpenseEndDate/);
+  assert.match(ui, /Continua mensalmente até você encerrar/);
+  assert.doesNotMatch(ui, /Até quando\\? \(opcional\)/);
+});
