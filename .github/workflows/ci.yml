@@ -15,7 +15,7 @@ permissions:
 jobs:
   validate:
     name: TypeScript, tests and build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
       database: ${{ steps.changes.outputs.database }}
@@ -163,7 +163,7 @@ jobs:
     # Run database gates independently so an unrelated audit/build failure does not hide migration failures.
     # The overall workflow remains failed if validate fails; this does not bypass release gates.
     if: always() && needs.validate.outputs.database == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     steps:
