@@ -23,11 +23,12 @@ test('card installment presentation reads canonical installment number and total
   assert.match(contextual,/Parcela \$\{item\.installment_number\}\/\$\{item\.total_installments\}/);
 });
 
-test('payment payer is derived from the account used',async()=>{
+test('invoice payer follows the account ownership while direct expense payer is explicit',async()=>{
   const invoice=await readFile(new URL('../../src/components/app/InvoicePaymentAdjustment.tsx',import.meta.url),'utf8');
   const direct=await readFile(new URL('../../src/components/app/DirectExpensePaymentAction.tsx',import.meta.url),'utf8');
   assert.match(invoice,/owner_member_ids/);
   assert.doesNotMatch(invoice,/Quem pagou com o próprio dinheiro/);
-  assert.match(direct,/owner_member_ids/);
-  assert.doesNotMatch(direct,/Quem pagou com o próprio dinheiro/);
+  assert.match(direct,/Quem pagou com o próprio dinheiro/);
+  assert.match(direct,/value=\\{funderMemberId\\}/);
+  assert.doesNotMatch(direct,/const funderMemberId = sourceAccount/);
 });
