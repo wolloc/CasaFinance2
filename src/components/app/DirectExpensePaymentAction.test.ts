@@ -30,7 +30,7 @@ test('card purchases are excluded because invoice payment owns their cash event'
 
 test('buyer, instrument holder, responsibility and payer stay independent', () => {
   assert.match(ui, /Quem comprou, quem é responsável pelo gasto e quem pagou podem ser pessoas diferentes/);
-  assert.match(ui, /Não é preenchido automaticamente pelo comprador nem pelo titular da conta/);
+  assert.match(ui, /value=\{funderMemberId\} onChange=\{\(e\)=>setFunderMemberId\(e\.target\.value\)\}/);
   assert.match(constitution, /Comprador, titular do instrumento, responsável econômico e pagador\/funder são independentes/);
 });
 
@@ -39,5 +39,13 @@ test('direct payment explains partial and full settlement before submission', ()
   assert.match(ui, /Quanto você pagou agora/);
   assert.match(ui, /Pagamento parcial\. Depois de registrar/);
   assert.match(ui, /Este valor quita o saldo restante deste gasto/);
-  assert.match(ui, /Pagamento \$\{parsed<selected\.remaining_amount\?'parcial':'total'\} registrado/);
+  assert.match(ui, /Pagamento \$\{parsed<selected\.remaining_amount\?'parcial':'total'\} efetivado e registrado/);
+});
+
+test('direct payment records the selected payer and displays the persisted movement receipt',()=>{
+  assert.match(ui,/const movementId=await settleDirectExpense/);
+  assert.match(ui,/funderMemberId,/);
+  assert.match(ui,/Conta de origem:/);
+  assert.match(ui,/Pagador:/);
+  assert.match(ui,/Identificador do movimento:/);
 });
