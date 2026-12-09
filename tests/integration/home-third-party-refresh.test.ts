@@ -13,7 +13,7 @@ test('Home mostra terceiros envolvidos e valores atribuídos',()=>{
   assert.match(home,/Valores com terceiros/);
   assert.match(home,/SettlementHub perspective=\{perspective\} financialMonth=\{financialMonth\} onResolve=\{onSettlementAction\} embedded includeMembers=\{false\} includeThirdParties/);
   assert.match(settlements,/listOpenThirdPartyObligations/);
-  assert.match(settlements,/financialMonth\?rows\.filter\(row=>row\.due_date\?\.slice\(0,7\)===financialMonth\.slice\(0,7\)\):rows/);
+  assert.match(settlements,/financialMonth\?rows\.filter\(row=>row\.obligation_date\?\.slice\(0,7\)===financialMonth\.slice\(0,7\)\):rows/);
   assert.match(settlements,/Total em aberto/);
   assert.match(settlements,/Compromissos/);
   assert.doesNotMatch(home,/Responsabilidade por compromissos/);
