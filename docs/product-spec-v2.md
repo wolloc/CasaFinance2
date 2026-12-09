@@ -760,3 +760,23 @@ O empréstimo possui cronograma canônico com quantidade de parcelas, primeiro v
 - confirmar se a densidade do detalhe da Entrada ficou adequada;
 - confirmar se o detalhe do Gasto está suficientemente simples sem esconder ações especiais;
 - validar se Entrada e Gasto agora parecem pertencer à mesma família de detalhe antes do Golden Journey.
+
+
+## Registro e efetivação de pagamentos — 2026-12-09
+
+**DEFINIDO — regra de produto a validar na homologação:** registrar pagamento é efetivar um evento financeiro vinculado à obrigação/despesa original, não apenas alterar seu status ou exibir uma confirmação.
+
+O fluxo deve:
+- identificar a origem do compromisso e o saldo efetivamente em aberto;
+- permitir informar o valor pago (total ou parcial), a conta de origem real, quem efetivamente pagou e a data/hora do pagamento;
+- persistir a liquidação por comando financeiro canônico e idempotente;
+- registrar caixa e funding somente pelo valor efetivamente pago, vinculados à despesa original;
+- atualizar valor realizado, saldo restante e situação da obrigação/ocorrência;
+- refletir a alteração nas consultas, saldos, projeções, listas e painéis derivados, sem criar uma segunda despesa;
+- preservar a série recorrente futura e a distinção entre comprador, titular do recurso, responsável econômico e pagador;
+- tratar timeout/erro ambíguo por reconciliação da mesma identidade de comando, sem repetição cega;
+- após confirmação persistida, apresentar resumo consultável com valor, origem, pagador, data/hora, saldo remanescente e identificador do movimento.
+
+**PENDENTE DE HOMOLOGAÇÃO:** validar ponta a ponta pagamento total, parcial, conta diferente da planejada, pagador diferente do titular, repetição da solicitação, erro/timeout ambíguo e atualização de todas as visões financeiras relacionadas. Pagamento de cartão permanece exclusivamente no fluxo de liquidação da fatura.
+
+**IMPLEMENTADO NA PR #476, AINDA NÃO INTEGRADO:** feedback parcial/total; comprovante de liquidação recorrente; seleção explícita do pagador também no pagamento de despesa direta. A confirmação de persistência e reflexos em homologação ainda não foi concluída.
