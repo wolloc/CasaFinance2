@@ -113,11 +113,11 @@ test('recurrence duration is expressed as future occurrences instead of a manual
 });
 
 test('Gastos recurrence duration matches the defined Nova Despesa choices', () => {
-  assert.match(standaloneAction, /Por quanto tempo quer repetir\\?/);
+  assert.match(standaloneAction, /Por quanto tempo quer repetir\?/);
   assert.match(standaloneAction, /3 meses/);
   assert.match(standaloneAction, /6 meses/);
   assert.match(standaloneAction, /12 meses/);
   assert.match(standaloneAction, /Até parar/);
   assert.match(standaloneAction, /recurringExpenseEndDate/);
-  assert.match(standaloneAction, /setDuration\\('ongoing'\\)/);
+  assert.match(standaloneAction, /setDuration\('ongoing'\)/);
 });
