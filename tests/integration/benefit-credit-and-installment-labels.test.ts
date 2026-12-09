@@ -29,6 +29,6 @@ test('invoice payer follows the account ownership while direct expense payer is 
   assert.match(invoice,/owner_member_ids/);
   assert.doesNotMatch(invoice,/Quem pagou com o próprio dinheiro/);
   assert.match(direct,/Quem pagou com o próprio dinheiro/);
-  assert.match(direct,/value=\\{funderMemberId\\}/);
+  assert.ok(direct.includes('value={funderMemberId}'));
   assert.doesNotMatch(direct,/const funderMemberId = sourceAccount/);
 });
