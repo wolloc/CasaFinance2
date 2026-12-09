@@ -42,3 +42,12 @@ test('payment action explains full versus partial settlement before submission',
   assert.match(ui,/Este valor quita o saldo restante desta conta/);
   assert.match(ui,/Pagamento .* registrado/);
 });
+
+test('successful recurring payment returns a persisted movement receipt with payer and source account',()=>{
+  assert.match(ui,/const movementId=await settleRecurringExpenseOccurrence/);
+  assert.match(ui,/setPaymentReceipt\(\{movementId,description:selected\.description/);
+  assert.match(ui,/Conta de origem:/);
+  assert.match(ui,/Pagador:/);
+  assert.match(ui,/Identificador do movimento:/);
+  assert.match(ui,/Pagamento .* efetivado e registrado/);
+});
