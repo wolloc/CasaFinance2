@@ -37,7 +37,7 @@ test('buyer, instrument holder, responsibility and payer stay independent', () =
 
 test('direct payment explains partial and full settlement before submission', () => {
   assert.match(ui, /Quanto você pagou agora/);
-  assert.match(ui, /Pagamento parcial\\. Depois de registrar/);
+  assert.match(ui, /Pagamento parcial\. Depois de registrar/);
   assert.match(ui, /Este valor quita o saldo restante deste gasto/);
   assert.match(ui, /Pagamento \$\{parsed<selected\.remaining_amount\?'parcial':'total'\} registrado/);
 });
